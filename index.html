@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
 #bottom{position:absolute;left:18px;right:18px;bottom:14px;display:flex;gap:16px;align-items:center;z-index:10}
 #bottom .talk{flex:1}
 .quick{display:flex;gap:12px}
-.quick .btn{height:116px;width:176px;padding:0 8px;flex-direction:column;gap:0;font-size:27px}
+.quick .btn{height:116px;width:166px;padding:0 6px;flex-direction:column;gap:0;font-size:25px}
 .quick .btn b{font-size:40px;font-weight:400;line-height:1}
 #bubble{position:absolute;z-index:8;width:200px;height:150px;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:6px solid #3b2616;font-size:32px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25);animation:bob 1s ease-in-out infinite;touch-action:manipulation}
 #bubble::after{content:'';position:absolute;bottom:-30px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:16px solid #3b2616}
@@ -165,7 +165,7 @@ button{font:inherit;color:inherit}
 .cover i{width:64px;height:8px;background:rgba(255,255,255,.65)}
 .cover span{font-size:21px}
 .card{flex:1}
-.card h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:27px;font-weight:400;color:#8a6a45}
+.card h4,.regcard h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:27px;font-weight:400;color:#8a6a45}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{font-size:26px;line-height:1.25;padding:7px 12px;margin-bottom:8px;background:#fff;border:3px solid #e0cfa8}
 .card li em{font-style:normal;color:#c0392b;font-size:29px;white-space:nowrap}
@@ -189,6 +189,65 @@ button{font:inherit;color:inherit}
 .tray{width:300px;height:430px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#efe0bd;border:6px solid #b9956a;font-size:28px}
 .lw{touch-action:none;cursor:grab;position:relative}
 .lw.sel{outline:6px solid #3b2616;outline-offset:6px}
+
+/* 바코드 */
+.bc{width:236px;display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid #262626;padding:4px 10px 2px;box-shadow:4px 5px 0 rgba(0,0,0,.25);color:#111;flex:none}
+.bc .bl{font-size:16px;color:#666;line-height:1.2}
+.bc .bars{display:flex;justify-content:center;height:52px;width:100%;overflow:hidden}
+.bc .bars i{display:block;flex:none;background:#111}
+.bc .bn{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:800;font-size:24px;letter-spacing:1px;line-height:1.3}
+.m2c .info{width:600px}
+.regcard{flex:1;display:flex;flex-direction:column;gap:8px}
+.regcard small{font-size:24px;color:#8a6a45}
+.regno{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:800;font-size:40px;text-align:center;padding:8px 6px;background:#fff;border:4px solid #3b2616;letter-spacing:1px;white-space:nowrap}
+.regno b{color:#c0392b}
+.regcard p{margin:0;font-size:24px;line-height:1.35}
+.bopt{padding:30px 14px 16px}
+.zco{width:370px;height:360px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 22px;background:var(--cc);border:6px solid #2b1a0e;box-shadow:inset 16px 0 0 rgba(0,0,0,.2),8px 10px 0 rgba(0,0,0,.25);color:#fff;text-align:center}
+.zco .tw{align-self:flex-start;margin-bottom:22px}
+.zco>b{font-size:34px;font-weight:400;line-height:1.15;text-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.zco>span{font-size:22px}
+.bguide{width:256px;height:140px;display:grid;place-items:center;border:6px dashed #ffe14d;background-color:rgba(255,255,255,.2);animation:pulse 1.4s ease-in-out infinite;color:#fff;font-size:24px;line-height:1.2;cursor:pointer}
+.bguide.stuck{border-color:transparent;background:none;animation:none}
+.bguide.stuck .bc{animation:pop .3s}
+
+/* 미션 4: 보호지 */
+.m4{display:flex;gap:24px;width:100%;align-items:center}
+.h4{width:330px;flex:none;display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.h4 small{font-size:24px;color:#8a6a45}
+.h4 .wn{font-size:46px;line-height:1.1}
+.h4>span{font-size:26px}
+.order.col{flex-direction:column;margin-top:12px}
+.order.col li{text-align:left;padding:10px 14px}
+.zv{position:relative;flex:1;align-self:stretch;display:grid;place-items:center;padding-top:44px;background:#e8d8b4 radial-gradient(circle at 50% 45%,#f6ead0,#e2cfa6);border:6px solid #b9956a;overflow:hidden;touch-action:none}
+.zsp{width:250px;height:360px;display:flex;flex-direction:column;align-items:center;padding-top:16px;background:var(--cc);border:6px solid #2b1a0e;box-shadow:inset 14px 0 0 rgba(255,255,255,.18),inset -14px 0 0 rgba(0,0,0,.2),8px 10px 0 rgba(0,0,0,.25)}
+.zsp .bt{writing-mode:vertical-rl;color:#fff;font-size:30px;max-height:96px;overflow:hidden;white-space:nowrap;text-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.zsp .tw{margin-top:auto;margin-bottom:24px}
+.tw{position:relative}
+.pg4{position:absolute;inset:-14px;border:5px dashed #ffe14d;background-color:rgba(255,255,255,.14);animation:pulse 1.4s ease-in-out infinite;cursor:pointer}
+.pg4>span{position:absolute;left:50%;top:-44px;transform:translateX(-50%);padding:3px 12px;background:#3b2616;color:#ffe9b8;font-size:20px;white-space:nowrap}
+.zco .pg4>span{top:auto;bottom:-42px}
+.zv .zco .tw{margin-bottom:56px}
+.pg4.on{border:4px solid #5f9fc9;animation:none;background:linear-gradient(135deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.55) 36%,rgba(255,255,255,0) 44%),rgba(190,228,250,.38)}
+.pg4.on>span{display:none}
+.pg4.shine{overflow:hidden}
+.pg4.shine::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:rgba(255,255,255,.8);transform:skewX(-20deg);animation:sweep .7s ease-out forwards}
+@keyframes sweep{to{left:120%}}
+.bb{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none}
+.bb.glow{outline:none!important;box-shadow:none!important;animation:bglow .8s ease-in-out infinite!important}
+@keyframes bglow{50%{filter:drop-shadow(0 0 6px #ffe14d) drop-shadow(0 0 10px #ffd600);transform:scale(1.2)}}
+.bb.gone{animation:bpop .25s forwards}
+@keyframes bpop{to{transform:scale(1.8);opacity:0}}
+.sheet{position:relative;flex:none;touch-action:none;cursor:grab}
+.sheet>i{position:absolute;display:block;font-style:normal}
+.sheet .backing{inset:0;transform:translate(10px,10px);background:#fff3c4 repeating-linear-gradient(0deg,transparent 0 18px,rgba(185,149,106,.35) 18px 20px);border:3px solid #b9956a}
+.sheet .backing em{position:absolute;left:8px;bottom:4px;font-style:normal;font-size:18px;color:#8a6a45}
+.sheet .film{inset:0;background:linear-gradient(135deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.75) 36%,rgba(255,255,255,0) 44%),rgba(190,228,250,.6);border:4px solid #5f9fc9}
+.sheet .tab{right:-22px;top:-20px;padding:6px 10px;background:#ffe14d;border:4px solid #3b2616;font-size:21px;transform:rotate(8deg);white-space:nowrap}
+.sheet.peeled .backing{animation:peel .55s ease-in forwards}
+.sheet.peeled .tab{display:none}
+@keyframes peel{to{transform:translate(70px,170px) rotate(28deg);opacity:0}}
+.sheet.sel{outline:6px solid #3b2616;outline-offset:6px}
 
 /* 미션 3 */
 .m3{display:flex;flex-direction:column;gap:10px;width:100%}
@@ -282,8 +341,9 @@ button{font:inherit;color:inherit}
     <div class="talk" id="ltalkWrap"><canvas class="face" width="16" height="16"></canvas><div class="bub" id="ltalk">가고 싶은 곳을 손가락으로 콕 눌러 보세요!</div></div>
     <div class="quick">
       <button class="btn rose" data-go="1"><b>①</b>장서인 찍기</button>
-      <button class="btn sky" data-go="2"><b>②</b>청구기호</button>
+      <button class="btn sky" data-go="2"><b>②</b>라벨·바코드</button>
       <button class="btn leaf" data-go="3"><b>③</b>책 정리</button>
+      <button class="btn" data-go="4"><b>④</b>보호지</button>
     </div>
   </div>
 
@@ -328,7 +388,7 @@ button{font:inherit;color:inherit}
       <div class="srow"><span>문제</span><div class="seg">
         <button class="btn leaf" id="newQ"><i data-ic="dice"></i>새 문제 뽑기</button>
         <button class="btn off" id="resetS">스탬프 0개로 되돌리기</button></div></div>
-      <p class="shint">도서 데이터의 청구기호는 실습용으로 만든 예시예요. 새 문제 뽑기를 누르면 세 미션 모두 다른 책이 나와요.</p>
+      <p class="shint">도서 데이터의 청구기호는 실습용으로 만든 예시예요. 등록번호·바코드도 실습용 예시예요. 라벨과 바코드를 붙이는 자리는 도서관마다 조금씩 달라요. 새 문제 뽑기를 누르면 모든 미션에 다른 책이 나와요.</p>
       <div class="seg" style="justify-content:flex-end"><button class="btn" id="sClose">닫기</button></div>
     </div>
   </div>
@@ -457,7 +517,8 @@ const BOOK_BANK=RAW.map((r,i)=>({
   id:i+1,title:r[6],author:r[7],
   kdcMain:{code:r[0],name:KDC[r[0]].name,color:KDC[r[0]].color,fc:KDC[r[0]].fc},
   locationMark:r[1],classNum:r[2],authorCode:r[3],volCode:r[4],copyCode:r[5],
-  topic:r[8],cover:COVERS[(i*5+r[3].charCodeAt(0))%COVERS.length]}));
+  topic:r[8],cover:COVERS[(i*5+r[3].charCodeAt(0))%COVERS.length],
+  regNo:'EM00'+(10000+((i+1)*4271)%90000)}));
 
 /* 정렬 규칙: 분류기호 → 저자기호(가나다·숫자·서명 첫 자음) → 권차 → 복본 */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -512,6 +573,8 @@ const SFX={
   good(){[659,784,1047].forEach((f,i)=>tone(f,.13,{vol:.05,t:i*.08}))},
   dingdong(t=0){[[659,0],[523,.3]].forEach(([f,d])=>{tone(f,.7,{type:'sine',vol:.2,t:t+d});tone(f*2,.45,{type:'sine',vol:.05,t:t+d});tone(f*3,.25,{type:'triangle',vol:.02,t:t+d})})},
   step(){tone(170,.03,{type:'triangle',vol:.025})},
+  peel(){noise(.34,{type:'bandpass',f:2400,vol:.2});tone(600,.3,{type:'sawtooth',vol:.012,slide:1500})},
+  pop(i=0){tone(820+i*110,.06,{type:'triangle',vol:.07,slide:1300+i*140});noise(.03,{type:'highpass',f:3200,vol:.05})},
   fanfare(){const N=[[523,0,.12],[659,.12,.12],[784,.24,.12],[1047,.36,.3],[784,.7,.1],[1047,.82,.5]];
     N.forEach(([f,t,d])=>{tone(f,d+.05,{vol:.06,t});tone(f/2,d+.05,{type:'triangle',vol:.08,t})});
     [1319,1568,2093].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.03,t:.84+i*.05}))}};
@@ -520,7 +583,7 @@ const SFX={
    4. 한국어 음성 안내 (Web Speech API)
    ========================================================= */
 const JAMO={'ㄱ':'기역','ㄲ':'쌍기역','ㄴ':'니은','ㄷ':'디귿','ㄸ':'쌍디귿','ㄹ':'리을','ㅁ':'미음','ㅂ':'비읍','ㅃ':'쌍비읍','ㅅ':'시옷','ㅆ':'쌍시옷','ㅇ':'이응','ㅈ':'지읒','ㅉ':'쌍지읒','ㅊ':'치읓','ㅋ':'키읔','ㅌ':'티읕','ㅍ':'피읖','ㅎ':'히읗'};
-const speakify=t=>t.replace(/v\.(\d+)/g,' $1권 ').replace(/c\.(\d+)/g,' 복본 $1 ').replace(/[ㄱ-ㅎ]/g,m=>' '+(JAMO[m]||m)+' ')
+const speakify=t=>t.replace(/v\.(\d+)/g,' $1권 ').replace(/c\.(\d+)/g,' 복본 $1 ').replace(/EM(\d+)/g,(m,d)=>' 이엠 '+[...d].map(x=>'공일이삼사오육칠팔구'[x]).join(' ')+' ').replace(/[ㄱ-ㅎ]/g,m=>' '+(JAMO[m]||m)+' ')
   .replace(/[①②③④]/g,m=>('①②③④'.indexOf(m)+1)+'번 ').replace(/→/g,' 다음에 ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️]/gu,'').replace(/[·『』]/g,' ');
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
@@ -534,7 +597,7 @@ function speak(t,delay=0){
 let lastLine='';
 let CUR=null;
 function say(t,{voice=true,delay=0}={}){
-  const wrap=CUR?$('#mtalkWrap'):$('#ltalkWrap');wrap.querySelector('.bub').innerHTML='<span>'+esc(t).replace(/([ㄱ-ㅎ]\d{2,}[ㄱ-ㅎ]?)/g,m=>'<span class="code">'+m.replace(/[ㄱ-ㅎ]/g,'<i class="j">$&</i>')+'</span>')+'</span>';
+  const wrap=CUR?$('#mtalkWrap'):$('#ltalkWrap');wrap.querySelector('.bub').innerHTML='<span>'+esc(t).replace(/([ㄱ-ㅎ]\d{2,}[ㄱ-ㅎ]?)/g,m=>'<span class="code">'+m.replace(/[ㄱ-ㅎ]/g,'<i class="j">$&</i>')+'</span>').replace(/EM\d{7}/g,'<span class="code">$&</span>')+'</span>';
   wrap.classList.remove('pop');void wrap.offsetWidth;wrap.classList.add('pop');
   lastLine=t;if(voice)speak(t,delay)}
 
@@ -543,7 +606,7 @@ function say(t,{voice=true,delay=0}={}){
    ========================================================= */
 function mkSprite(rows,pal,flip){const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=pal[ch];x.fillRect(flip?w-1-i:i,j,1,1)}));return c}
-const ICP={k:'#3b2616',w:'#ffffff',y:'#ffd84d',r:'#d64545',g:'#9aa3ad',G:'#4f9a5a',B:'#8fd3ff',n:'#8b5a2b',o:'#f39a2e',s:'#f6cba3'};
+const ICP={b:'#5f9fc9',c:'#e4f6ff',k:'#3b2616',w:'#ffffff',y:'#ffd84d',r:'#d64545',g:'#9aa3ad',G:'#4f9a5a',B:'#8fd3ff',n:'#8b5a2b',o:'#f39a2e',s:'#f6cba3'};
 const ICONS={
  speaker:["............",".....kk.....","....kwk...k.","...kwwk.k..k","kkkwwwk..k.k","kwwwwwk..k.k","kwwwwwk..k.k","kkkwwwk..k.k","...kwwk.k..k","....kwk...k.",".....kk.....","............"],
  talkOn:[".kkkkkkkkkk.","kwwwwwwwwwwk","kwwwwGwwwwwk","kwwGwGwGwwwk","kwGGwGwGwGwk","kwGGwGwGwGwk","kwwGwGwGwwwk","kwwwwGwwwwwk","kwwwwwwwwwwk",".kkkkwwkkkk.","....kwk.....","....kk......"],
@@ -560,6 +623,7 @@ const ICONS={
  play:["kk......","kwkk....","kwwwkk..","kwwwwwkk","kwwwwwkk","kwwwkk..","kwkk....","kk......"],
  check:["........kk",".......kGk","......kGk.","kk...kGk..","kGk.kGk...",".kGkGk....","..kGk.....","...k......"],
  up:["....kk....","...kyyk...","..kyyyyk..",".kyyyyyyk.","kkkkyykkkk","...kyyk...","...kyyk...","...kyyk...","...kkkk..."],
+ bubble:["..bbbb..",".bwwccb.","bwwccccb","bwcccccb","bccccccb","bccccccb",".bccccb.","..bbbb.."],
  star:["....k....","...kyk...","...kyk...","kkkyyykkk","kyyyyyyyk",".kyyyyyk.","..kyyyk..",".kyykyyk.",".kkk.kkk."]};
 const rot=r=>[...r[0]].map((_,x)=>r.map(row=>row[x]).reverse().join(''));
 ICONS.right=rot(ICONS.up);ICONS.down=rot(ICONS.right);
@@ -595,7 +659,7 @@ updateStamps();
 /* =========================================================
    6. 로비: 2D 횡스크롤 도트 도서관 (캔버스)
    ========================================================= */
-const PX=5,VW=320,VH=180,WW=720,FLOOR=150;
+const PX=5,VW=320,VH=180,WW=860,FLOOR=150;
 const world=document.createElement('canvas');world.width=WW;world.height=VH;const g=world.getContext('2d');
 const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647,(seed-1)/2147483646);
@@ -658,15 +722,21 @@ function drawWorld(){
   let bx=tx+5;while(bx<tx+58){const bw=4+Math.floor(rnd()*2),bh=9+Math.floor(rnd()*6);R(bx,128-bh,bw,bh,BOOKC[Math.floor(rnd()*BOOKC.length)]);R(bx,128-4,bw,2,'#fff');bx+=bw+1}
   R(tx+8,134,30,5,'#2f62d0');R(tx+10,131,26,3,'#e5533d');R(tx+40,134,18,5,'#2e9e4f');
   R(tx+3,146,6,5,'#222');R(tx+5,147,2,2,'#888');R(tx+56,146,6,5,'#222');R(tx+58,147,2,2,'#888');
-  plant(28,true);plant(232,false);plant(440,true);plant(712,false);
-  sign(112);sign(320);sign(590);
+  // ④ 보호지 작업대
+  table(752,66,120);lamp(785);
+  R(760,106,16,14,'#cfe9f7');R(760,106,16,1,'#fff');R(760,119,16,1,'#8fb8d0');R(766,110,4,5,'#8fb8d0');R(776,108,8,10,'rgba(207,233,247,.75)');
+  R(788,98,11,22,'#2f6db3');R(788,98,2,22,'#5c8fd6');R(789,110,9,7,'#fff');R(789,110,9,2,'#2e9e4f');R(788,109,11,9,'rgba(180,230,255,.45)');R(788,109,11,1,'#fff');
+  R(801,104,12,16,'#c96a1b');R(803,106,8,4,'#fff');[803,805,806,808,810].forEach(x=>R(x,107,1,3,'#111'));R(802,105,10,6,'rgba(180,230,255,.45)');
+  plant(28,true);plant(232,false);plant(440,true);plant(724,false);plant(846,true);
+  sign(112);sign(320);sign(590);sign(785);
   g.fillStyle='rgba(255,244,196,.17)';WINS.forEach(o=>{g.beginPath();g.moveTo(o.x,84);g.lineTo(o.x+o.w,84);g.lineTo(o.x+o.w+56,FLOOR+8);g.lineTo(o.x+56,FLOOR+8);g.closePath();g.fill()})}
 drawWorld();
 
 const STATIONS=[
   {id:1,name:'장서인 작업대',to:'장서인 작업대로',label:'① 장서인 작업대',stand:112,sign:112,x0:72,x1:158},
-  {id:2,name:'청구기호 작업대',to:'청구기호 작업대로',label:'② 청구기호 작업대',stand:320,sign:320,x0:278,x1:364},
-  {id:3,name:'책장 정리 구역',to:'책장 정리 구역으로',label:'③ 책장 정리 구역',stand:552,sign:590,x0:462,x1:716}];
+  {id:2,name:'라벨 작업대',to:'라벨 작업대로',label:'② 라벨 작업대',stand:320,sign:320,x0:278,x1:364},
+  {id:3,name:'책장 정리 구역',to:'책장 정리 구역으로',label:'③ 책장 정리 구역',stand:552,sign:590,x0:462,x1:716},
+  {id:4,name:'보호지 작업대',to:'보호지 작업대로',label:'④ 보호지 작업대',stand:785,sign:785,x0:740,x1:836}];
 const P={x:230,tx:230,dir:1,walk:0,frame:0,moving:false};
 let cam=70,nearSt=null,announced=null,started=false;
 const cv=$('#lobby'),ctx=cv.getContext('2d');
@@ -731,14 +801,29 @@ function clearGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.r
 function glow(...els){clearGlow();els.flat().forEach(e=>e&&e.classList.add('glow'))}
 function oops(text,target){SFX.soft();missCount++;if(missCount>=2&&target){glow(target);text+=' 노랗게 반짝이는 곳을 살펴볼까요?'}say(text)}
 function good(){missCount=0;clearGlow()}
+/* 스티커 옮겨 붙이기: 끌어 놓기 또는 콕 골라서 콕 놓기 */
+function stickTo(el,tg,{done,ok,selSay,needSay,tol=80}){let sel=false;
+  drag(el,{onStart:()=>{sel=false;el.classList.remove('sel')},
+    onTap:()=>{if(done())return;sel=true;el.classList.add('sel');SFX.pick();say(selSay)},
+    onDrop:()=>{if(done())return true;const r=el.getBoundingClientRect(),q=tg.getBoundingClientRect(),dx=(q.left+q.right)/2-(r.left+r.right)/2,dy=(q.top+q.bottom)/2-(r.top+r.bottom)/2,t=tol*scale;
+      if(Math.abs(dx)<t&&Math.abs(dy)<t){ok();return true}
+      oops(`점선 칸에 맞춰 볼까요? ${dirWord(dx,dy)} 옮겨요.`,tg);return false}});
+  tapOn(tg,()=>{if(done())return;if(sel)ok();else oops(needSay,el)})}
+const dirWord=(dx,dy)=>Math.abs(dy)>Math.abs(dx)?(dy<0?'조금 더 위로':'조금 더 아래로'):(dx<0?'조금 더 왼쪽으로':'조금 더 오른쪽으로');
+function settle(el,tg){el.classList.remove('sel','dragging');el.style.transform='';el.style.pointerEvents='none';tg.classList.add('stuck');tg.innerHTML='';tg.appendChild(el)}
 const Q={},recent=[];
 function fresh(pool,n){const f=pool.filter(b=>!recent.includes(b.id)),src=f.length>=n?f:pool,out=shuffle(src).slice(0,n);out.forEach(b=>{recent.push(b.id);if(recent.length>24)recent.shift()});return out}
 function genQ(n){
   if(n===1)Q[1]={book:fresh(BOOK_BANK,1)[0]};
   if(n===2){const b=fresh(BOOK_BANK,1)[0];const same=shuffle(BOOK_BANK.filter(x=>x.kdcMain.code===b.kdcMain.code&&labelKey(x)!==labelKey(b)));
     const out=same.slice(0,1);for(const x of shuffle(BOOK_BANK.filter(x=>x.kdcMain.code!==b.kdcMain.code))){if(out.length>=2)break;if(!out.some(o=>labelKey(o)===labelKey(x)))out.push(x)}
-    Q[2]={book:b,opts:shuffle([b,...out])}}
+    Q[2]={book:b,opts:shuffle([b,...out]),bars:shuffle([b.regNo,...fakeReg(b.regNo)])}}
+  if(n===4)Q[4]={book:fresh(BOOK_BANK,1)[0]};
   if(n===3)Q[3]=S.diff==='easy'?genEasy():genNormal()}
+function fakeReg(c){const out=new Set();while(out.size<2){const a=[...c],p=c.length-1-rand(0,3);let d;do{d=String(rand(0,9))}while(d===a[p]);a[p]=d;out.add(a.join(''))}return[...out]}
+function barsHTML(c){let h='';[...c].forEach((ch,i)=>{const v=ch.charCodeAt(0)*7+i*13;for(let k=0;k<3;k++)h+=`<i style="width:${2+((v>>k)%3)*2}px;margin-right:${2+((v>>(k+2))&1)*2}px"></i>`});return h}
+const barcodeHTML=c=>`<div class="bc"><div class="bl">픽셀 도서관</div><div class="bars">${barsHTML(c)}</div><div class="bn">${esc(c)}</div></div>`;
+const regHTML=c=>esc(c.slice(0,-4))+'<b>'+esc(c.slice(-4))+'</b>';
 function genEasy(){const keys=shuffle(KEYS).slice(0,rand(3,5));return{mode:'easy',cart:keys.map(k=>fresh(BOOK_BANK.filter(b=>b.kdcMain.code===k),1)[0]),placed:0}}
 function genNormal(){const m={};BOOK_BANK.forEach(b=>{const k=b.kdcMain.code+'|'+b.locationMark;(m[k]=m[k]||[]).push(b)});
   const pools=Object.values(m).filter(v=>v.length>=7),pool=pick(pools),total=Math.min(pool.length,rand(7,9)),sample=shuffle(pool).slice(0,total);
@@ -749,11 +834,12 @@ function labelHTML(b){const k=b.kdcMain,lines=[b.locationMark,b.classNum,b.autho
   return`<div class="lbl" style="--c:${k.color};--fc:${k.fc}"><div class="lt">${esc(k.name)}</div><div class="lm">${lines.map(l=>`<div>${jamo(l)}</div>`).join('')}</div><div class="lb">${k.code}</div></div>`}
 const jamo=s=>esc(s).replace(/[ㄱ-ㅎ]/g,'<i class="j">$&</i>');
 const spineHTML=(b,cls='')=>`<div class="bk ${cls}" data-id="${b.id}" style="--cc:${b.cover}"><div class="bt">${esc(b.title)}</div>${labelHTML(b)}</div>`;
-const TITLES={1:'미션 1 · 장서인 찍기',2:'미션 2 · 청구기호 붙이기',3:'미션 3 · 책 정리하기'};
+const TITLES={1:'미션 1 · 장서인 찍기',2:'미션 2 · 라벨 붙이기',3:'미션 3 · 책 정리하기',4:'미션 4 · 보호지 붙이기'};
 const WORK={
   1:{q:'오늘은 책 몇 권에 장서인을 찍을까요?',unit:'권',opts:[1,3,5,10],sub:n=>`도장 ${n*4}번 찍기`},
-  2:{q:'오늘은 책 몇 권에 라벨을 붙일까요?',unit:'권',opts:[1,3,5,10],sub:n=>`라벨 ${n}장 붙이기`},
-  3:{q:'오늘은 북트럭 몇 대를 정리할까요?',unit:'대',opts:[1,2,3,5],sub:n=>`책 약 ${n*4}권 꽂기`}};
+  2:{q:'오늘은 책 몇 권에 라벨과 바코드를 붙일까요?',unit:'권',opts:[1,3,5,10],sub:n=>`라벨·바코드 ${n*2}장`},
+  3:{q:'오늘은 북트럭 몇 대를 정리할까요?',unit:'대',opts:[1,2,3,5],sub:n=>`책 약 ${n*4}권 꽂기`},
+  4:{q:'오늘은 책 몇 권에 보호지를 붙일까요?',unit:'권',opts:[1,3,5,10],sub:n=>`보호지 ${n*2}장 붙이기`}};
 const WORDS=['조금','보통','많이','아주 많이'];
 let RUN=null,runId=0;
 function openMission(n){$('#bubble').classList.add('hidden');CUR=n;$('#modal').classList.remove('hidden');$('#bottom').classList.add('hidden');showChooser(n)}
@@ -825,39 +911,55 @@ const M1={
 /* ---------- 미션 2: 청구기호 붙이기 ---------- */
 const LOCTXT={'아':'어린이가 읽는 책','유':'유아 그림책','참':'찾아보는 참고 책'};
 const M2={
-  start(q){this.q=q;this.book=q.book;this.step=0;this.sel=false;this.done=false;setTitle('미션 2 · 청구기호 붙이기');this.renderA()},
-  renderA(){const b=this.book;setSteps(['① 라벨 고르기','② 책등에 붙이기'],0);
+  N:['청구기호 라벨','바코드'],
+  start(q){this.q=q;this.book=q.book;this.step=0;setTitle(TITLES[2]);this.renderA()},
+  renderA(){const b=this.book;setSteps(this.N,0);
     const li=[b.locationMark?`${LOCTXT[b.locationMark]} <em>(${b.locationMark})</em>`:'모두가 읽는 일반 책 <em>(별치기호 없음)</em>',
       `${esc(b.topic)} <em>(${b.classNum})</em>`,`${esc(b.author)} 작가 <em>(${jamo(b.authorCode)})</em>`];
     if(b.volCode)li.push(`${num(b.volCode)}권 <em>(${b.volCode})</em>`);if(b.copyCode)li.push(`같은 책 ${num(b.copyCode)}번째 <em>(${b.copyCode})</em>`);
-    B.innerHTML=`<div class="m2a"><div class="info"><div class="cover" style="--cc:${b.cover}"><i></i><b>${esc(b.title)}</b><span>${esc(b.author)}</span><i></i></div>
+    B.innerHTML=`<div class="m2a"><div class="info">${this.coverHTML(b)}
       <div class="card"><h4>${ic('clip',3)}책 정보 카드</h4><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
       <div class="choices"><p class="q">이 책에 알맞은 라벨은 무엇일까요?</p><div class="opts">${this.q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="num">${i+1}</span>${labelHTML(o)}</button>`).join('')}</div></div></div>`;
     B.querySelectorAll('.opt').forEach(el=>tapOn(el,()=>this.choose(+el.dataset.i,el)));
-    say(`『${b.title}』 책이에요. 왼쪽 책 정보 카드를 보고, 알맞은 청구기호 라벨을 콕 골라 주세요.`)},
+    say(`『${b.title}』 책이에요. 먼저 청구기호 라벨을 붙이고, 다음에 바코드를 붙여요. 왼쪽 책 정보 카드를 보고, 알맞은 청구기호 라벨을 콕 골라 주세요.`)},
+  coverHTML(b){return`<div class="cover" style="--cc:${b.cover}"><i></i><b>${esc(b.title)}</b><span>${esc(b.author)}</span><i></i></div>`},
   rightEl(){return B.querySelector(`.opt[data-i="${this.q.opts.indexOf(this.book)}"]`)},
   choose(i,el){if(this.step!==0)return;const o=this.q.opts[i],b=this.book;
-    if(o===b){this.step=1;good();SFX.dingdong();el.classList.add('right');B.querySelectorAll('.opt').forEach(x=>x!==el&&x.classList.add('dim'));
+    if(o===b){this.step=.5;good();SFX.dingdong();el.classList.add('right');B.querySelectorAll('.opt').forEach(x=>x!==el&&x.classList.add('dim'));
       say('맞아요! 이 라벨이 딱 맞아요. 이제 책등에 붙여 볼까요?',{delay:700});setTimeout(()=>this.renderB(),3200)}
     else oops(`음, 이 라벨은 조금 달라요. 카드에 있는 ${b.classNum} 숫자와 ${b.authorCode} 기호가 똑같이 적힌 라벨을 찾아봐요.`,this.rightEl())},
-  renderB(){const b=this.book;setSteps(['① 라벨 고르기','② 책등에 붙이기'],1);
+  renderB(){this.step=1;const b=this.book;setSteps(this.N,0);
     B.innerHTML=`<div class="m2b"><div class="howto">책을 옆으로 세웠어요.<br><b>책등 아래쪽</b>에 반짝이는 <b>점선 칸</b>이 있어요.<br><br>오른쪽 라벨 스티커를 손가락으로 잡아서 점선 칸에 맞춰 놓아요.</div>
       <div class="bigspine" style="--cc:${b.cover}"><div class="bt">${esc(b.title)}</div><div class="ba">${esc(b.author)}</div><div class="lguide" id="lg"><span>라벨<br>붙이는 곳</span></div></div>
       <div class="tray"><span>라벨 스티커</span><div class="lw" id="lw">${labelHTML(b)}</div><span>손가락으로 옮겨요</span></div></div>`;
-    const lw=$('#lw'),lg=$('#lg');
-    drag(lw,{onStart:()=>{lw.classList.remove('sel');this.sel=false},
-      onTap:()=>{if(this.done)return;this.sel=true;lw.classList.add('sel');SFX.pick();say('라벨을 골랐어요. 이제 책등의 점선 칸을 콕 눌러 보세요.')},
-      onDrop:()=>{if(this.done)return true;const r=lw.getBoundingClientRect(),q=lg.getBoundingClientRect(),dx=(q.left+q.right)/2-(r.left+r.right)/2,dy=(q.top+q.bottom)/2-(r.top+r.bottom)/2,tol=80*scale;
-        if(Math.abs(dx)<tol&&Math.abs(dy)<tol){this.stick();return true}
-        const dir=Math.abs(dy)>Math.abs(dx)?(dy<0?'조금 더 위로':'조금 더 아래로'):(dx<0?'조금 더 왼쪽으로':'조금 더 오른쪽으로');
-        oops(`점선 네모 칸에 라벨을 맞춰 볼까요? ${dir} 옮겨요.`,lg);return false}});
-    tapOn(lg,()=>{if(this.done)return;if(this.sel)this.stick();else oops('먼저 오른쪽 라벨 스티커를 손가락으로 잡아서 옮겨 봐요.',lw)});
+    stickTo($('#lw'),$('#lg'),{done:()=>this.step!==1,ok:()=>this.stickLabel(),selSay:'라벨을 골랐어요. 이제 책등의 점선 칸을 콕 눌러 보세요.',needSay:'먼저 오른쪽 라벨 스티커를 손가락으로 잡아서 옮겨 봐요.'});
     say('책등 아래쪽 반짝이는 점선 칸에 라벨 스티커를 끌어다 붙여 주세요.')},
-  stick(){this.done=true;good();const lw=$('#lw'),lg=$('#lg');lw.classList.remove('sel','dragging');lw.style.transform='';lw.style.pointerEvents='none';
-    lg.classList.add('stuck');lg.innerHTML='';lg.appendChild(lw);SFX.sticker();setSteps(['① 라벨 고르기','② 책등에 붙이기'],2);
-    say('라벨을 반듯하게 잘 붙였어요!',{voice:false});setTimeout(()=>roundDone(2),900)},
-  hint(){if(this.step===0){glow(this.rightEl());say('책 카드의 별치기호, 분류기호, 저자기호가 모두 똑같은 라벨을 찾아봐요. 노랗게 반짝이는 라벨이에요.')}
-    else if(!this.done){glow($('#lw'),$('#lg'));say('라벨 스티커를 잡고, 노랗게 반짝이는 책등 아래쪽 점선 칸으로 옮겨요.')}}};
+  stickLabel(){this.step=1.5;good();settle($('#lw'),$('#lg'));SFX.sticker();
+    say('라벨을 반듯하게 잘 붙였어요. 이번에는 바코드를 붙여요.',{delay:500});setTimeout(()=>this.renderC(),2800)},
+  renderC(){this.step=2;const b=this.book;setSteps(this.N,1);
+    B.innerHTML=`<div class="m2a m2c"><div class="info">${this.coverHTML(b)}
+      <div class="regcard"><h4>${ic('clip',3)}등록번호 카드</h4><small>이 책의 등록번호</small><div class="regno">${regHTML(b.regNo)}</div><p>책마다 하나뿐인 번호예요. 바코드에도 같은 번호가 적혀 있어요.</p></div></div>
+      <div class="choices"><p class="q">같은 번호가 적힌 바코드는 무엇일까요?</p><div class="opts">${this.q.bars.map((c,i)=>`<button class="opt bopt" data-i="${i}"><span class="num">${i+1}</span>${barcodeHTML(c)}</button>`).join('')}</div></div></div>`;
+    B.querySelectorAll('.bopt').forEach(el=>tapOn(el,()=>this.chooseBar(+el.dataset.i,el)));
+    say(`이번에는 바코드예요. 이 책의 등록번호는 ${b.regNo} 이에요. 같은 번호가 적힌 바코드를 콕 골라 주세요.`)},
+  rightBar(){return B.querySelector(`.bopt[data-i="${this.q.bars.indexOf(this.book.regNo)}"]`)},
+  chooseBar(i,el){if(this.step!==2)return;const b=this.book;
+    if(this.q.bars[i]===b.regNo){this.step=2.5;good();SFX.dingdong();el.classList.add('right');B.querySelectorAll('.bopt').forEach(x=>x!==el&&x.classList.add('dim'));
+      say('맞아요! 번호가 똑같은 바코드예요. 이제 앞표지에 붙여 볼까요?',{delay:700});setTimeout(()=>this.renderD(),3200)}
+    else oops(`음, 번호가 조금 달라요. 등록번호 카드의 빨간 숫자 ${[...b.regNo.slice(-4)].join(' ')} 을 바코드 번호와 하나씩 비교해 봐요.`,this.rightBar())},
+  renderD(){this.step=3;const b=this.book;setSteps(this.N,1);
+    B.innerHTML=`<div class="m2b"><div class="howto">이번에는 <b>앞표지</b>예요.<br><b>왼쪽 위</b>에 반짝이는 <b>점선 칸</b>이 있어요.<br><br>오른쪽 바코드 스티커를 손가락으로 잡아서 점선 칸에 맞춰 놓아요.</div>
+      <div class="zco" style="--cc:${b.cover}"><div class="tw"><div class="bguide" id="bg"><span>바코드<br>붙이는 곳</span></div></div><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>
+      <div class="tray"><span>바코드 스티커</span><div class="lw" id="bw">${barcodeHTML(b.regNo)}</div><span>손가락으로 옮겨요</span></div></div>`;
+    stickTo($('#bw'),$('#bg'),{done:()=>this.step!==3,ok:()=>this.stickBar(),selSay:'바코드를 골랐어요. 이제 앞표지의 점선 칸을 콕 눌러 보세요.',needSay:'먼저 오른쪽 바코드 스티커를 손가락으로 잡아서 옮겨 봐요.'});
+    say('앞표지 왼쪽 위, 반짝이는 점선 칸에 바코드 스티커를 끌어다 붙여 주세요.')},
+  stickBar(){this.step=4;good();settle($('#bw'),$('#bg'));SFX.sticker();setSteps(this.N,2);
+    say('바코드도 반듯하게 잘 붙였어요!',{voice:false});setTimeout(()=>roundDone(2),900)},
+  hint(){const s=this.step;
+    if(s===0){glow(this.rightEl());say('책 카드의 별치기호, 분류기호, 저자기호가 모두 똑같은 라벨을 찾아봐요. 노랗게 반짝이는 라벨이에요.')}
+    else if(s===1){glow($('#lw'),$('#lg'));say('라벨 스티커를 잡고, 노랗게 반짝이는 책등 아래쪽 점선 칸으로 옮겨요.')}
+    else if(s===2){glow(this.rightBar());say('등록번호 카드의 빨간 숫자와 똑같은 바코드를 찾아봐요. 노랗게 반짝이는 바코드예요.')}
+    else if(s===3){glow($('#bw'),$('#bg'));say('바코드 스티커를 잡고, 노랗게 반짝이는 앞표지 왼쪽 위 점선 칸으로 옮겨요.')}}};
 
 /* ---------- 미션 3: 책 정리하기 ---------- */
 const M3={
@@ -923,7 +1025,56 @@ const M3={
     if(q.mode==='easy'){const k=b.kdcMain.code;glow(this.bookEl(b),B.querySelector(`.col[data-k="${k}"]`));
       say(`이 책 라벨은 ${KDC[k].cname}이고, 맨 아래 숫자는 ${k}이에요. 노랗게 반짝이는 ${k} ${KDC[k].name} 칸에 꽂아요.`)}
     else{glow(this.bookEl(b),this.slotEl(this.rightSlot(b)));say(`이 책의 청구기호는 ${callNo(b)} 이에요. 분류기호, 저자기호, 권차기호 순서로 비교해요. 노랗게 반짝이는 빈틈에 꽂아 볼까요?`)}}};
-const MODS={1:M1,2:M2,3:M3};
+/* ---------- 미션 4: 보호지 붙이기 ---------- */
+const M4={
+  T:[{k:'label',name:'책등 라벨',sub:'청구기호 라벨 위에 붙여요',say:'첫 번째는 책등의 청구기호 라벨이에요.',what:'라벨을'},
+     {k:'bar',name:'바코드',sub:'앞표지 바코드 위에 붙여요',say:'두 번째는 앞표지의 바코드예요.',what:'바코드를'}],
+  start(q){this.book=q.book;this.t=0;setTitle(TITLES[4]);this.render(true)},
+  render(first){const b=this.book,T=this.T[this.t];this.stage=0;this.sel=false;this.rub=false;setSteps(this.T.map(x=>x.name),this.t);
+    const pg=`<div class="pg4" id="pg"><span>보호지 붙이는 곳</span></div>`;
+    const target=T.k==='label'?`<div class="zsp" style="--cc:${b.cover}"><div class="bt">${esc(b.title)}</div><div class="tw">${labelHTML(b)}${pg}</div></div>`
+      :`<div class="zco" style="--cc:${b.cover}"><div class="tw">${barcodeHTML(b.regNo)}${pg}</div><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>`;
+    B.innerHTML=`<div class="m4"><div class="howto h4"><small>지금 붙일 곳 (${this.t+1}/2)</small><b class="wn">${T.name}</b><span>${T.sub}</span>
+      <ol class="order col"><li id="s1" class="now">① 뒷종이 떼기</li><li id="s2">② 점선 칸에 붙이기</li><li id="s3">③ 문질러 공기 빼기</li></ol></div>
+      <div class="zv" id="zv"><div class="zoom">${ic('mag',3)}크게 보기 · ${T.name}</div>${target}</div>
+      <div class="tray"><span>투명 보호지</span><div class="sheet" id="sheet"><i class="backing"><em>뒷종이</em></i><i class="film"></i><i class="tab">떼는 곳</i></div><span id="tip">노란 끝을 잡고 떼요</span></div></div>`;
+    const sheet=$('#sheet'),pgE=$('#pg'),zv=$('#zv'),r=pgE.getBoundingClientRect();
+    sheet.style.width=r.width/scale+'px';sheet.style.height=r.height/scale+'px';
+    drag(sheet,{onStart:()=>{if(this.stage===1){this.sel=false;sheet.classList.remove('sel')}},
+      onTap:()=>{if(this.stage===0)this.peel();else if(this.stage===1){this.sel=true;sheet.classList.add('sel');SFX.pick();say('보호지를 골랐어요. 이제 반짝이는 점선 칸을 콕 눌러요.')}},
+      onDrop:()=>{if(this.stage===0){this.peel();return false}if(this.stage!==1)return false;
+        const a=sheet.getBoundingClientRect(),q=pgE.getBoundingClientRect(),dx=(q.left+q.right)/2-(a.left+a.right)/2,dy=(q.top+q.bottom)/2-(a.top+a.bottom)/2,t=70*scale;
+        if(Math.abs(dx)<t&&Math.abs(dy)<t){this.place();return true}
+        oops(`보호지가 ${T.what} 덮도록 점선 칸에 맞춰 볼까요? ${dirWord(dx,dy)} 옮겨요.`,pgE);return false}});
+    tapOn(pgE,e=>{if(this.stage===2){this.rubStart(e);return}this.miss()});
+    zv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();ac();if(this.stage===2)this.rubStart(e);else if(this.stage<2)this.miss()});
+    zv.addEventListener('pointermove',e=>{if(this.rub)this.rubAt(e)});
+    const end=()=>{this.rub=false};zv.addEventListener('pointerup',end);zv.addEventListener('pointercancel',end);
+    say((first?`『${b.title}』 책의 라벨과 바코드가 떨어지거나 닳지 않도록 투명한 보호지를 붙여요. `:'')+T.say+' 먼저 보호지의 뒷종이를 떼어 주세요. 노란 끝을 잡고 끌거나 콕 눌러요.')},
+  miss(){if(this.stage===0)oops('먼저 오른쪽 보호지의 뒷종이를 떼어 볼까요?',$('#sheet .tab'));
+    else if(this.sel)this.place();else oops('오른쪽 투명 보호지를 손가락으로 잡아서 점선 칸으로 옮겨요.',$('#sheet'))},
+  peel(){if(this.stage!==0)return;this.stage=1;good();SFX.peel();const sh=$('#sheet');sh.classList.add('peeled');setTimeout(()=>{const k=sh.querySelector('.backing');k&&k.remove()},560);
+    $('#s1').className='ok';$('#s2').className='now';$('#tip').textContent='점선 칸으로 옮겨요';
+    say(`뒷종이를 잘 떼었어요. 이제 투명한 보호지를 반짝이는 점선 칸으로 옮겨서 ${this.T[this.t].what} 덮어요.`,{delay:400})},
+  place(){if(this.stage!==1)return;this.stage=2;this.sel=false;good();SFX.sticker();const sh=$('#sheet'),pg=$('#pg');
+    sh.classList.remove('sel','dragging');sh.style.transform='';sh.style.visibility='hidden';$('#tip').textContent='';
+    const cells=shuffle([[20,22],[50,18],[80,24],[22,52],[52,50],[78,55],[25,80],[55,82],[80,78]]).slice(0,this.t?4:5);
+    pg.classList.add('on');pg.innerHTML=cells.map(([x,y])=>`<i class="bb" style="left:${x+rand(-5,5)}%;top:${y+rand(-5,5)}%">${ic('bubble',5)}</i>`).join('');
+    this.popped=0;$('#s2').className='ok';$('#s3').className='now';
+    say('보호지를 붙였어요. 그런데 안에 공기 방울이 있어요. 손가락으로 보호지를 문질러서 공기 방울을 모두 빼 주세요.',{delay:400})},
+  rubStart(e){this.rub=true;try{$('#zv').setPointerCapture(e.pointerId)}catch(_){}this.rubAt(e)},
+  rubAt(e){if(this.stage!==2)return;const R=44*scale;
+    B.querySelectorAll('#pg .bb:not(.gone)').forEach(bb=>{const r=bb.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
+      if(Math.hypot(e.clientX-cx,e.clientY-cy)<R){bb.classList.add('gone');bb.classList.remove('glow');SFX.pop(this.popped++);setTimeout(()=>bb.remove(),260)}});
+    if(!B.querySelector('#pg .bb:not(.gone)'))this.finish()},
+  finish(){this.stage=3;this.rub=false;good();const pg=$('#pg');pg.classList.add('shine');SFX.good();$('#s3').className='ok';
+    if(this.t===0){say('공기 방울을 모두 뺐어요. 라벨 보호지가 판판하게 잘 붙었어요. 이번에는 바코드에 붙여요.',{delay:500});
+      setTimeout(()=>{if(CUR!==4||!RUN)return;this.t=1;this.render(false)},3600)}
+    else{setSteps(this.T.map(x=>x.name),2);say('바코드에도 보호지를 판판하게 잘 붙였어요!',{voice:false});setTimeout(()=>roundDone(4),1200)}},
+  hint(){if(this.stage===0){glow($('#sheet .tab'));say('노랗게 반짝이는 떼는 곳을 잡고 끌거나 콕 눌러서 뒷종이를 떼어요.')}
+    else if(this.stage===1){glow($('#sheet'),$('#pg'));say(`투명 보호지를 잡고, 노랗게 반짝이는 점선 칸으로 옮겨서 ${this.T[this.t].what} 덮어요.`)}
+    else if(this.stage===2){glow([...B.querySelectorAll('#pg .bb:not(.gone)')]);say('반짝이는 공기 방울 위를 손가락으로 문질러요.')}}};
+const MODS={1:M1,2:M2,3:M3,4:M4};
 
 /* =========================================================
    9. 칭찬 연출 (도트 폭죽)
@@ -957,7 +1108,7 @@ document.querySelectorAll('[data-sfx]').forEach(b=>b.addEventListener('click',()
 const setRate=d=>{S.rate=Math.round(Math.max(.5,Math.min(1.5,S.rate+d))*10)/10;save();syncSet();speak('이 빠르기로 읽어 줄게요.')};
 $('#rDown').addEventListener('click',()=>setRate(-.1));$('#rUp').addEventListener('click',()=>setRate(.1));
 $('#rTest').addEventListener('click',()=>speak('안녕하세요. 픽셀 도서관 사서 선생님이에요.'));
-$('#newQ').addEventListener('click',()=>{[1,2,3].forEach(genQ);SFX.good();if(CUR&&RUN)startRound();$('#settings').classList.add('hidden');if(!CUR)say('새 문제를 준비했어요! 가고 싶은 작업대로 가 보세요.')});
+$('#newQ').addEventListener('click',()=>{[1,2,3,4].forEach(genQ);SFX.good();if(CUR&&RUN)startRound();$('#settings').classList.add('hidden');if(!CUR)say('새 문제를 준비했어요! 가고 싶은 작업대로 가 보세요.')});
 let resetArm=0;$('#resetS').addEventListener('click',e=>{const b=e.currentTarget;if(Date.now()-resetArm<4000){S.stamps=0;S.done={};save();updateStamps(true);b.textContent='스탬프를 0개로 되돌렸어요';resetArm=0}
   else{resetArm=Date.now();b.textContent='한 번 더 누르면 되돌려요';setTimeout(()=>{b.textContent='스탬프 0개로 되돌리기'},4000)}});
 syncTTS();
@@ -965,7 +1116,7 @@ syncTTS();
 /* =========================================================
    11. 시작과 반복 루프
    ========================================================= */
-$('#go').addEventListener('click',()=>{ac();SFX.good();started=true;$('#start').classList.add('hidden');[1,2,3].forEach(genQ);
+$('#go').addEventListener('click',()=>{ac();SFX.good();started=true;$('#start').classList.add('hidden');[1,2,3,4].forEach(genQ);
   say('픽셀 도서관에 온 것을 환영해요! 가고 싶은 곳을 손가락으로 콕 눌러 보세요. 사서 선생님이 걸어가요.')});
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render(now/1000,dt);if(!$('#praise').classList.contains('hidden'))fwStep(dt);requestAnimationFrame(frame)}
