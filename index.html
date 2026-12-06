@@ -319,6 +319,129 @@ button{font:inherit;color:inherit}
 #rotate{position:fixed;inset:auto 0 0 0;padding:10px;background:#3b2616;color:#ffe9b8;text-align:center;font-size:18px;z-index:99}
 @media (orientation:landscape){#rotate{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.glow{box-shadow:0 0 0 12px rgba(255,225,77,.7)!important}}
+
+/* 학습지 고르기 창 */
+#sheets{position:absolute;inset:0;z-index:65;display:grid;place-items:center;background:rgba(20,12,5,.6)}
+.shpanel{width:1560px;height:860px;display:flex;gap:24px;padding:20px 24px;background:#fbf1d9;border:10px solid #8b5a2b;outline:6px solid #3b2616;box-shadow:inset 0 0 0 5px #c08552}
+.shside{flex:1;display:flex;flex-direction:column;gap:12px}
+.shside h2{display:flex;align-items:center;gap:14px;margin:0;font-size:44px;font-weight:400}
+.shside .shint{font-size:20px;line-height:1.3}
+.wtabs{display:flex;flex-direction:column;gap:8px}
+.wtab{display:flex;align-items:center;gap:16px;min-height:76px;padding:4px 18px;text-align:left;background:#fff8e6;border:6px solid #b9956a;cursor:pointer;touch-action:manipulation;font-size:28px;line-height:1.12}
+.wtab b{width:54px;height:54px;display:grid;place-items:center;background:#3b2616;color:#ffe9b8;font-weight:400;flex:none}
+.wtab small{display:block;font-size:20px;color:#8a6a45}
+.wtab.on{background:#ffe680;border-color:#3b2616}
+.shact{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.shact .btn{min-height:78px;font-size:27px;padding:0 18px}
+.shprev{width:590px;flex:none;display:grid;place-items:center;background:#77726a;border:6px solid #3b2616;overflow:hidden}
+.pwrap{width:548px;height:775px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.pwrap .paper{transform:scale(.69);transform-origin:0 0}
+#printArea{display:none}
+
+/* 학습지 (A4) */
+.paper{position:relative;width:210mm;height:297mm;padding:11mm 13mm;display:flex;flex-direction:column;gap:4.5mm;overflow:hidden;background:#fff;color:#222;font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;user-select:text}
+.paper section{display:flex;flex-direction:column}
+.paper h2{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:19px;font-weight:400}
+.paper .lbl{box-shadow:none}
+.paper .mb{animation:none}
+.paper .bc{box-shadow:none}
+.wsh{display:flex;align-items:center;gap:12px;padding-bottom:3mm;border-bottom:3px solid #3b2616}
+.wno{padding:3px 10px;background:#3b2616;color:#fff;font-size:15px;white-space:nowrap}
+.wsh h1{margin:0;font-size:27px;font-weight:400;line-height:1.15}
+.who{margin-left:auto;display:flex;flex-direction:column;gap:6px;font-size:15px;white-space:nowrap}
+.who u{display:inline-block;width:110px;border-bottom:1.5px solid #333;text-decoration:none}
+.okb{width:64px;height:64px;flex:none;display:grid;place-items:center;border:2.5px dashed #d0302b;border-radius:50%;color:#d0302b;font-size:11px;line-height:1.2;text-align:center}
+.goal{margin:0;padding:5px 12px;background:#fff8e6;border:2px solid #e0cfa8;font-size:16px}
+.goal b{margin-right:6px;color:#c0392b;font-weight:400}
+.nb{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:#3b2616;color:#fff;font-size:16px;font-style:normal}
+.ans{color:#d0302b;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:800}
+.paper:not(.key) .ans{visibility:hidden}
+.paper.key::after{content:'정답';position:absolute;top:4mm;left:50%;padding:0 14px;border:3px solid #d0302b;color:#d0302b;font-size:22px;transform:rotate(-6deg);background:#fff}
+.kq{width:26px;height:26px;flex:none;display:grid;place-items:center;border:2px solid #333;border-radius:50%;font-size:15px}
+/* 1 */
+.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kc{display:flex;flex-direction:column;align-items:center;min-height:102px;padding-bottom:6px;border:2.5px solid #333;text-align:center}
+.kc>b{width:100%;padding:2px 0;background:var(--c);color:var(--fc);font-size:24px;font-weight:400}
+.kc .kn{min-height:27px;margin:4px 0 2px;font-size:19px}
+.kc .ln{display:inline-block;min-width:92px;border-bottom:2px solid #333}
+.kc small{padding:0 4px;font-size:12px;line-height:1.3;color:#555}
+.bank{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 10px;border:2px dashed #b9956a;font-size:18px}
+.bank b{padding:1px 10px;background:#3b2616;color:#fff;font-weight:400}
+.bank span{padding:2px 14px;border:2px solid #b9956a;border-radius:20px}
+.krows{display:flex;flex-direction:column;gap:6px}
+.kr{display:flex;align-items:center;gap:12px;padding:5px 10px;border:2px solid #e0cfa8}
+.mcov{width:40px;height:52px;flex:none;padding:3px;overflow:hidden;background:var(--cc);border:2px solid #2b1a0e;color:#fff;font-size:8px;line-height:1.1}
+.ktx{flex:1;display:flex;flex-direction:column}
+.ktx b{font-size:19px;font-weight:400}
+.ktx small{font-size:15px;color:#444}
+.ktx em{font-style:normal;color:#2f62d0}
+.kbox{width:110px;height:44px;display:grid;place-items:center;border:2.5px solid #333;font-size:24px}
+.kun{width:96px;flex:none;font-size:17px}
+/* 2 */
+.rulebox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:6px 12px;background:#fffdf5;border:2px solid #b9956a;font-size:15px}
+.rulebox b{font-size:17px;font-weight:400;color:#c0392b}
+.srow3{display:flex;justify-content:center;gap:14px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wsb{width:96px;height:160px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 4px;background:var(--cc);border:3px solid #2b1a0e;box-shadow:inset 6px 0 0 rgba(255,255,255,.18)}
+.wsb .t{flex:1;min-height:0;overflow:hidden;writing-mode:vertical-rl;white-space:nowrap;color:#fff;font-size:14px;line-height:1}
+.wsb .lbl{width:86px;font-size:14px;border-width:3px}
+.obox{width:42px;height:42px;display:grid;place-items:center;border:2.5px solid #333;font-size:24px}
+/* 3 */
+.match{position:relative;height:330px}
+.ml{position:absolute;left:0;top:0;width:230px;background:#fff;border:4px solid #262626;text-align:center}
+.ml .mtop{height:46px;line-height:42px;background:var(--c);color:var(--fc);border-bottom:3px solid #262626;font-size:22px}
+.ml .mr{height:58px;display:grid;place-items:center;white-space:nowrap;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:800;font-size:32px}
+.ml .mb2{height:44px;line-height:40px;background:#f4f4f4;border-top:3px dashed #aaa;font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:22px}
+.dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#333}
+.mn{position:absolute;left:440px;width:248px;height:50px;margin-top:4px;display:flex;flex-direction:column;justify-content:center;padding:0 12px;border:2.5px solid #333;border-radius:8px}
+.mn b{font-size:20px;font-weight:400;line-height:1.1}
+.mn small{font-size:13px;color:#555}
+.mlines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rcards{display:flex;gap:14px}
+.rc{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px;border:2px solid #e0cfa8}
+.rc .lbl{width:128px;font-size:19px}
+.fl{display:flex;align-items:flex-end;gap:6px;width:100%;font-size:15px}
+.fl>span{width:68px;flex:none}
+.fl u{flex:1;height:28px;border-bottom:2px solid #333;text-decoration:none;text-align:center;font-size:17px}
+/* 4 */
+.sp4row{display:flex;justify-content:space-between;gap:10px}
+.sp4{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:2px solid #e0cfa8}
+.sp4 svg{width:136px;height:126px}
+.sp4 u,.ob4 u{display:block;width:120px;height:30px;border-bottom:2px solid #333;text-decoration:none;text-align:center;font-size:20px}
+.ocards{display:flex;justify-content:center;gap:18px}
+.oc{width:206px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border:2.5px solid #333;font-size:18px}
+.op{height:112px;display:grid;place-items:center}
+.oseal{width:92px;height:92px;display:grid;place-items:center;border:6px solid #d0302b;color:#d0302b;font-size:22px;line-height:1.1;text-align:center;transform:rotate(-5deg)}
+.olb{display:flex;align-items:center;gap:6px}
+.olb .lbl{width:78px;font-size:12px}
+.obc .bc{zoom:.42}
+.ofilm{width:110px;height:86px;background:linear-gradient(135deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.85) 36%,rgba(255,255,255,0) 44%),#d7eefb;border:4px solid #5f9fc9}
+.plc{display:flex;justify-content:center;align-items:flex-end;gap:48px}
+.pfig{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px}
+.psp{position:relative;width:90px;height:250px;display:flex;justify-content:center;padding-top:10px;background:var(--cc);border:3px solid #2b1a0e}
+.psp i{writing-mode:vertical-rl;max-height:120px;overflow:hidden;white-space:nowrap;color:#fff;font-size:16px;font-style:normal}
+.pco{position:relative;width:200px;height:250px;padding:26px 10px 0;background:var(--cc);border:3px solid #2b1a0e;color:#fff;text-align:center;font-size:18px;line-height:1.2}
+.mk{position:absolute;border:4px dashed #d0302b}
+.mk.c{left:2px;bottom:12px;width:80px;height:80px;border-radius:50%}
+.mk.q{left:calc(50% - 66px);bottom:14px;width:132px;height:72px}
+/* 5 */
+.frows{display:flex;flex-direction:column;gap:9px}
+.fr{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid #e0cfa8}
+.fl5{width:158px;flex:none;display:flex;flex-direction:column}
+.fl5 small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:#555}
+.fl5>b{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:800;font-size:21px}
+.fl5 b b{color:#c0392b}
+.fo{flex:1;display:flex;justify-content:space-between;gap:8px}
+.fc{position:relative}
+.fc .bc{zoom:.6}
+.ring{position:absolute;inset:-9px -10px;border:4px solid #d0302b;border-radius:50%}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  #stage,#rotate{display:none!important}
+  #printArea{display:block!important}
+  .paper{break-after:page}
+}
 </style>
 </head>
 <body>
@@ -330,6 +453,7 @@ button{font:inherit;color:inherit}
     <div class="logo"><canvas id="logoc" width="16" height="16"></canvas>픽셀 도서관</div>
     <div class="stampbox" id="stampbox"><span id="stampIco"></span>사서 칭찬 스탬프 <b id="scount">0</b>개</div>
     <div class="sp"></div>
+    <button class="btn wood" id="wsBtn"><i data-ic="print"></i>학습지</button>
     <button class="btn sky" id="replay"><i data-ic="speaker"></i>다시 듣기</button>
     <button class="btn leaf" id="ttsBtn">음성 켜짐</button>
     <button class="btn icon wood" id="gear" aria-label="선생님 설정"><i data-ic="gear" data-s="6"></i></button>
@@ -390,6 +514,27 @@ button{font:inherit;color:inherit}
     </div>
   </div>
 
+  <div id="sheets" class="hidden">
+    <div class="shpanel" role="dialog" aria-label="학습지">
+      <div class="shside">
+        <h2><i data-ic="print" data-s="5"></i>학습지 인쇄</h2>
+        <p class="shint">A4 세로 한 장으로 나와요. 새로 만들기를 누르면 다른 책으로 바뀌어요.</p>
+        <div class="wtabs" id="wtabs"></div>
+        <div class="shact">
+          <button class="btn leaf" id="wsNew"><i data-ic="dice"></i>새로 만들기</button>
+          <button class="btn off" id="wsKey"><i data-ic="check"></i>정답 보기</button>
+          <button class="btn wood" id="wsClose">닫기</button>
+          <button class="btn pr" id="wsPrint"><i data-ic="print"></i>학습지 인쇄</button>
+          <button class="btn sky pr" id="wsPrintKey"><i data-ic="print"></i>정답지 인쇄</button>
+          <button class="btn dl hidden" id="wsSave"><i data-ic="down"></i>이 학습지 파일 받기</button>
+          <button class="btn sky dl hidden" id="wsSaveAll"><i data-ic="down"></i>전체 받기</button>
+        </div>
+        <p class="shint" id="wsTip">인쇄 설정에서 배경 그래픽을 켜면 색이 함께 나와요.</p>
+      </div>
+      <div class="shprev"><div class="pwrap" id="pwrap"></div></div>
+    </div>
+  </div>
+
   <div id="start">
     <div class="scard">
       <canvas id="startc" width="16" height="16"></canvas>
@@ -418,7 +563,7 @@ const KDC={
   '700':{name:'언어',color:'#7d4fc9',fc:'#fff',cname:'보라색'},
   '800':{name:'문학',color:'#ee6fa6',fc:'#2b1a0e',cname:'분홍색'},
   '900':{name:'역사',color:'#8b5a2b',fc:'#fff',cname:'갈색'}};
-const KEYS=Object.keys(KDC);
+const KEYS=Object.keys(KDC).sort();
 // [대분류, 별치, 분류기호, 저자기호, 권차, 복본, 도서명, 저자, 쉬운 주제]
 const RAW=[
 ['000','참','031','ㅇ924ㅇ','v.1','','어린이 백과사전 1','웅진 편집부','백과사전'],
@@ -620,6 +765,8 @@ const ICONS={
  play:["kk......","kwkk....","kwwwkk..","kwwwwwkk","kwwwwwkk","kwwwkk..","kwkk....","kk......"],
  check:["........kk",".......kGk","......kGk.","kk...kGk..","kGk.kGk...",".kGkGk....","..kGk.....","...k......"],
  up:["....kk....","...kyyk...","..kyyyyk..",".kyyyyyyk.","kkkkyykkkk","...kyyk...","...kyyk...","...kyyk...","...kkkk..."],
+ down:["....kkkk....","....kGGk....","....kGGk....","....kGGk....",".kkkkGGkkkk.","..kGGGGGGk..","...kGGGGk...","....kGGk....",".....kk.....","k..........k","k..........k","kkkkkkkkkkkk"],
+ print:["...kkkkkk...","...kwwwwk...","...kwkkwk...",".kkkkkkkkkk.","kggggggggggk","kgggggggGGgk","kggggggggggk","kgkkkkkkkkgk",".kkwwwwwwkk.","..kwkkkkwk..","..kwwwwwwk..","..kkkkkkkk.."],
  bubble:["..bbbb..",".bwwccb.","bwwccccb","bwcccccb","bccccccb","bccccccb",".bccccb.","..bbbb.."],
  star:["....k....","...kyk...","...kyk...","kkkyyykkk","kyyyyyyyk",".kyyyyyk.","..kyyyk..",".kyykyyk.",".kkk.kkk."]};
 const rot=r=>[...r[0]].map((_,x)=>r.map(row=>row[x]).reverse().join(''));
@@ -1092,7 +1239,7 @@ function syncSet(){document.querySelectorAll('[data-diff]').forEach(b=>b.classLi
   document.querySelectorAll('[data-sfx]').forEach(b=>b.classList.toggle('off',(b.dataset.sfx==='1')!==S.sfx));$('#rVal').textContent=S.rate.toFixed(1)}
 $('#gear').addEventListener('click',()=>{syncSet();$('#settings').classList.remove('hidden')});
 $('#sClose').addEventListener('click',()=>$('#settings').classList.add('hidden'));
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#settings').classList.add('hidden')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#settings').classList.add('hidden');$('#sheets').classList.add('hidden')}});
 document.querySelectorAll('[data-diff]').forEach(b=>b.addEventListener('click',()=>{if(S.diff===b.dataset.diff)return;S.diff=b.dataset.diff;save();syncSet();genQ(3);
   if(CUR===3&&RUN)startRound();speak(S.diff==='easy'?'책 정리 난이도를 쉬움으로 바꿨어요.':'책 정리 난이도를 보통으로 바꿨어요.')}));
 document.querySelectorAll('[data-sfx]').forEach(b=>b.addEventListener('click',()=>{S.sfx=b.dataset.sfx==='1';save();syncSet();SFX.good()}));
@@ -1104,6 +1251,111 @@ let resetArm=0;$('#resetS').addEventListener('click',e=>{const b=e.currentTarget
   else{resetArm=Date.now();b.textContent='한 번 더 누르면 되돌려요';setTimeout(()=>{b.textContent='스탬프 0개로 되돌리기'},4000)}});
 syncTTS();
 
+
+/* =========================================================
+   12. 학습지 (A4 인쇄)
+   ========================================================= */
+const KDC_EX={'000':'백과사전 · 신문 · 컴퓨터','100':'생각 · 마음 · 바른 생활','200':'불교 · 기독교 · 세계 종교','300':'경제 · 법 · 교육 · 옛이야기','400':'수학 · 우주 · 공룡 · 곤충','500':'건강 · 요리 · 자동차 · 로봇','600':'그림 · 음악 · 사진 · 운동','700':'국어 · 영어 · 한자','800':'동화 · 시 · 소설','900':'한국사 · 위인 · 여행'};
+const A=t=>`<span class="ans">${t}</span>`;
+const nb=n=>`<i class="nb">${n}</i>`;
+const head=(no,title,goal)=>`<div class="wsh"><span class="wno">학습지 ${no}</span><h1>${title}</h1><div class="who"><span>이름 <u></u></span><span>날짜 <u></u></span></div><div class="okb">참 잘했어요<br>도장 칸</div></div><p class="goal"><b>오늘 배울 것</b>${goal}</p>`;
+const wsSpine=b=>`<div class="wsb" style="--cc:${b.cover}"><div class="t">${esc(b.title)}</div>${labelHTML(b)}</div>`;
+const pickBy=(arr,key)=>{const m=new Map();shuffle(arr).forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,x)});return[...m.values()]};
+function mix(list){let o=list;for(let t=0;t<12;t++){o=shuffle(list);const srt=o.slice().sort(cmp);if(o.some((b,i)=>b!==srt[i]))break}return o}
+const WS=[
+ {name:'한국십진분류(KDC) 알기',desc:'000~900 열 가지 분류와 주제',
+  gen(){return{blank:shuffle(KEYS).slice(0,4),books:pickBy(BOOK_BANK,b=>b.kdcMain.code).slice(0,6)}},
+  html(d){
+    const cards=KEYS.map(k=>`<div class="kc" style="--c:${KDC[k].color};--fc:${KDC[k].fc}"><b>${k}</b><span class="kn">${d.blank.includes(k)?`<span class="ln">${A(KDC[k].name)}</span>`:KDC[k].name}</span><small>${KDC_EX[k]}</small></div>`).join('');
+    const bank=shuffle(d.blank.map(k=>KDC[k].name)).map(n=>`<span>${n}</span>`).join('');
+    const rows=d.books.map((b,i)=>`<div class="kr"><span class="kq">${i+1}</span><div class="mcov" style="--cc:${b.cover}">${esc(b.title)}</div><div class="ktx"><b>『${esc(b.title)}』</b><small>이 책은 <em>${esc(b.topic)}</em>에 대한 책이에요.</small></div><div class="kbox">${A(b.kdcMain.code)}</div><span class="kun">${A(b.kdcMain.name)}</span></div>`).join('');
+    return head(1,'한국십진분류(KDC) 알기','도서관 책은 주제에 따라 000부터 900까지 열 가지로 나눠요. 라벨 맨 아래 숫자와 색깔이 바로 이 분류예요.')+
+      `<section><h2>${nb(1)}빈칸에 알맞은 분류 이름을 &lt;보기&gt;에서 골라 써요.</h2><div class="kgrid">${cards}</div><div class="bank"><b>보기</b>${bank}</div></section>
+       <section><h2>${nb(2)}책의 주제를 보고, 알맞은 분류 번호를 네모 칸에 써요.</h2><div class="krows">${rows}</div></section>`}},
+ {name:'청구기호 보고 정리 순서 쓰기',desc:'꽂을 순서를 숫자로 써요',
+  gen(){
+    const p1=pickBy(BOOK_BANK.filter(b=>!b.locationMark),b=>b.kdcMain.code).slice(0,5);
+    const m={};BOOK_BANK.forEach(b=>{const k=b.kdcMain.code+'|'+b.locationMark;(m[k]=m[k]||[]).push(b)});
+    const p2=shuffle(pick(Object.values(m).filter(v=>v.length>=7))).slice(0,6);
+    const g={};BOOK_BANK.forEach(b=>{const k=b.locationMark+'|'+b.classNum+'|'+b.authorCode;(g[k]=g[k]||[]).push(b)});
+    let p3=[];for(const grp of shuffle(Object.values(g).filter(v=>v.length>=2))){
+      const same=shuffle(BOOK_BANK.filter(b=>b.classNum===grp[0].classNum&&b.locationMark===grp[0].locationMark&&!grp.includes(b)));
+      const all=grp.slice(0,4).concat(same.slice(0,Math.max(0,4-grp.length)));if(all.length>=3){p3=all;break}}
+    return{p1:mix(p1),p2:mix(p2),p3:mix(p3)}},
+  html(d){
+    const prob=(n,t,list)=>{const srt=list.slice().sort(cmp);return`<section><h2>${nb(n)}${t}</h2><div class="srow3">${list.map(b=>`<div class="sc">${wsSpine(b)}<div class="obox">${A(srt.indexOf(b)+1)}</div></div>`).join('')}</div></section>`};
+    return head(2,'청구기호 보고 정리 순서 쓰기','서가에는 왼쪽부터 청구기호 순서대로 꽂아요. 먼저 꽂을 책부터 네모 칸에 1, 2, 3… 을 써요.')+
+      `<div class="rulebox"><b>꽂는 순서</b><span>① 분류기호 숫자가 작은 책이 먼저</span><span>② 같으면 저자기호 가나다 순서</span><span>③ 같으면 권차 v.1 → v.2, 복본 c.2는 뒤에</span></div>`+
+      prob(1,'분류기호 숫자를 보고 순서를 써요.',d.p1)+prob(2,'분류기호가 같으면 저자기호를 봐요.',d.p2)+prob(3,'같은 책이 여러 권이면 권차기호와 복본기호를 봐요.',d.p3)}},
+ {name:'청구기호 읽기',desc:'라벨에 있는 기호의 이름 알기',
+  gen(){return{m:pick(BOOK_BANK.filter(b=>b.locationMark&&b.volCode)),cards:shuffle(BOOK_BANK).slice(0,3),order:shuffle([0,1,2,3])}},
+  html(d){const b=d.m,k=b.kdcMain,rows=[b.locationMark,b.classNum,b.authorCode,b.volCode];
+    const N=[['별치기호','어디에 두는 책인지 알려 줘요'],['분류기호','책의 주제를 숫자로 알려 줘요'],['저자기호','지은이 이름 첫 글자와 번호'],['권차기호','몇 번째 권인지 알려 줘요']];
+    const y=i=>50+58*i+29;
+    const left=`<div class="ml" style="--c:${k.color};--fc:${k.fc}"><div class="mtop">${esc(k.name)}</div>${rows.map(r=>`<div class="mr"><span>${jamo(r)}</span></div>`).join('')}<div class="mb2">${k.code}</div></div>`;
+    const dots=rows.map((_,i)=>`<i class="dot" style="left:254px;top:${y(i)}px"></i><i class="dot" style="left:422px;top:${y(i)}px"></i>`).join('');
+    const right=d.order.map((ni,j)=>`<div class="mn" style="top:${50+58*j}px"><b>${N[ni][0]}</b><small>${N[ni][1]}</small></div>`).join('');
+    const lines=`<svg class="mlines ans">${rows.map((_,i)=>`<line x1="254" y1="${y(i)}" x2="422" y2="${y(d.order.indexOf(i))}" stroke="#d0302b" stroke-width="4"/>`).join('')}</svg>`;
+    const LOCN={'아':'아 (어린이)','유':'유 (유아)','참':'참 (참고)'};
+    const cards=d.cards.map(c=>`<div class="rc">${labelHTML(c)}<div class="fl"><span>별치기호</span><u>${A(c.locationMark?LOCN[c.locationMark]:'없음')}</u></div><div class="fl"><span>분류기호</span><u>${A(c.classNum)}</u></div><div class="fl"><span>저자기호</span><u>${A(jamo(c.authorCode))}</u></div><div class="fl"><span>큰 분류</span><u>${A(c.kdcMain.code+' '+c.kdcMain.name)}</u></div></div>`).join('');
+    return head(3,'청구기호 읽기','책등 라벨에 적힌 청구기호는 책이 사는 주소예요. 줄마다 이름과 뜻이 있어요.')+
+      `<section><h2>${nb(1)}라벨의 기호와 알맞은 이름을 선으로 이어요.</h2><div class="match">${left}${dots}${right}${lines}</div></section>
+       <section><h2>${nb(2)}라벨을 보고 빈칸에 옮겨 써요.</h2><div class="rcards">${cards}</div></section>`}},
+ {name:'도서장비 알기',desc:'장서인 자리 · 장비 순서 · 붙이는 곳',
+  gen(){return{b:pick(BOOK_BANK),st:shuffle([0,1,2,3]),ord:mixN(3)}},
+  html(d){const b=d.b,S4=M1.steps;
+    const a=d.st.map(i=>`<div class="sp4">${M1.mini(S4[i].k,b)}<u>${A(S4[i].name)}</u></div>`).join('');
+    const OC=[['장서인 찍기',`<div class="oseal">픽셀<br>도서관</div>`],['라벨 · 바코드 붙이기',`<div class="olb">${labelHTML(b)}<div class="obc">${barcodeHTML(b.regNo)}</div></div>`],['보호지 붙이기',`<div class="ofilm"></div>`]];
+    const o=d.ord.map(i=>`<div class="oc"><div class="op">${OC[i][1]}</div><span>${OC[i][0]}</span><div class="obox">${A(i+1)}</div></div>`).join('');
+    return head(4,'도서장비 알기','새 책이 오면 도서관 책으로 쓸 수 있게 장비해요. 장서인을 찍고, 라벨과 바코드를 붙이고, 보호지로 덮어요.')+
+      `<section><h2>${nb(1)}빨간 화살표가 가리키는 곳의 이름을 써요.</h2><div class="sp4row">${a}</div><div class="bank"><b>보기</b><span>속표지</span><span>천인</span><span>측인</span><span>지인</span></div></section>
+       <section><h2>${nb(2)}도서장비 순서대로 네모 칸에 1, 2, 3을 써요.</h2><div class="ocards">${o}</div></section>
+       <section><h2>${nb(3)}라벨을 붙이는 곳에 ○, 바코드를 붙이는 곳에 □ 를 그려요.</h2><div class="plc">
+         <div class="pfig"><div class="psp" style="--cc:${b.cover}"><i>${esc(b.title)}</i><i class="mk c ans"></i></div><span>책등</span></div>
+         <div class="pfig"><div class="pco" style="--cc:${b.cover}">${esc(b.title)}<i class="mk q ans"></i></div><span>앞표지</span></div></div></section>`}},
+ {name:'같은 등록번호 찾기',desc:'번호가 같은 바코드에 ○ 하기',
+  gen(){return{rows:shuffle(BOOK_BANK).slice(0,6).map(b=>({b,opts:shuffle([b.regNo,...fakeReg(b.regNo)])}))}},
+  html(d){return head(5,'같은 등록번호 찾기','등록번호는 책마다 하나뿐인 번호예요. 바코드에도 같은 번호가 있어요. 빨간 숫자를 한 자리씩 비교해요.')+
+    `<section><h2>${nb(1)}등록번호와 똑같은 번호의 바코드를 찾아 ○ 해요.</h2><div class="frows">${d.rows.map((r,i)=>`<div class="fr"><span class="kq">${i+1}</span><div class="fl5"><small>『${esc(r.b.title)}』</small><b>${regHTML(r.b.regNo)}</b></div><div class="fo">${r.opts.map(c=>`<div class="fc">${barcodeHTML(c)}${c===r.b.regNo?'<i class="ring ans"></i>':''}</div>`).join('')}</div></div>`).join('')}</div></section>`}}];
+function mixN(n){let o;do{o=shuffle([...Array(n).keys()])}while(o.every((v,i)=>v===i));return o}
+const PA=document.createElement('div');PA.id='printArea';document.body.appendChild(PA);
+let WI=0,WKEY=false;const WD=WS.map(w=>w.gen());
+const paperHTML=(i,key)=>`<div class="paper${key?' key':''}">${WS[i].html(WD[i])}</div>`;
+$('#wtabs').innerHTML=WS.map((w,i)=>`<button class="wtab" data-w="${i}"><b>${i+1}</b><span>${w.name}<small>${w.desc}</small></span></button>`).join('');
+function showWS(){document.querySelectorAll('.wtab').forEach((t,i)=>t.classList.toggle('on',i===WI));
+  $('#pwrap').innerHTML=paperHTML(WI,WKEY);PA.innerHTML=paperHTML(WI,false);
+  const k=$('#wsKey');k.classList.toggle('off',!WKEY);k.classList.toggle('rose',WKEY);k.lastChild.textContent=WKEY?'정답 숨기기':'정답 보기'}
+document.querySelectorAll('.wtab').forEach(t=>t.addEventListener('click',()=>{SFX.tap();WI=+t.dataset.w;showWS()}));
+$('#wsBtn').addEventListener('click',()=>{ac();SFX.pick();$('#sheets').classList.remove('hidden');showWS()});
+$('#wsClose').addEventListener('click',()=>$('#sheets').classList.add('hidden'));
+$('#wsNew').addEventListener('click',()=>{SFX.good();WD[WI]=WS[WI].gen();showWS()});
+$('#wsKey').addEventListener('click',()=>{SFX.tap();WKEY=!WKEY;showWS()});
+function printWS(key){PA.innerHTML=paperHTML(WI,key);setTimeout(()=>{try{window.print()}catch(e){}},60)}
+$('#wsPrint').addEventListener('click',()=>printWS(false));
+$('#wsPrintKey').addEventListener('click',()=>printWS(true));
+addEventListener('afterprint',()=>{PA.innerHTML=paperHTML(WI,false)});
+/* 클로드 화면 안에서는 인쇄 창이 막혀 있어요: 인쇄용 파일(HTML)로 내려받아 열고 인쇄해요 */
+let DL=null;
+function standalone(pages,title){const css=document.querySelector('style').textContent;
+  return`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@800&display=swap" rel="stylesheet"><style>${css}
+html,body{height:auto!important;overflow:auto!important;background:#77726a!important}
+body{touch-action:auto!important;user-select:text!important;-webkit-user-select:text!important}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;padding:12px;background:#3b2616;color:#ffe9b8;font-size:20px}
+.bar button{padding:10px 30px;background:#f6c945;border:4px solid #fff;font:inherit;font-size:22px;color:#3b2616;cursor:pointer}
+.pages{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px}
+.pages .paper{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media print{.bar{display:none}.pages{display:block;padding:0}.pages .paper{box-shadow:none}html,body{background:#fff!important}}
+</style></head><body><div class="bar"><span>${esc(title)} · A4 세로 · 배경 그래픽을 켜면 색이 함께 나와요</span><button onclick="print()">인쇄하기</button></div><div class="pages">${pages}</div></body></html>`}
+async function saveFile(name,html){
+  if(DL){try{await DL.save({filename:name,data:html});SFX.good()}catch(e){if(e&&e.code!=='declined')$('#wsTip').textContent='파일을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.'}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('#wsSave').addEventListener('click',()=>saveFile(`픽셀도서관_학습지${WI+1}_${WS[WI].name.replace(/[()]/g,'')}.html`,standalone(paperHTML(WI,false)+paperHTML(WI,true),`학습지 ${WI+1} · ${WS[WI].name}`)));
+$('#wsSaveAll').addEventListener('click',()=>saveFile('픽셀도서관_학습지_전체.html',standalone(WS.map((_,i)=>paperHTML(i,false)+paperHTML(i,true)).join(''),'픽셀 도서관 학습지 전체')));
+try{if(window.claude&&typeof claude.use==='function')claude.use('downloads').then(d=>{if(!d)return;DL=d;
+  document.querySelectorAll('.shact .pr').forEach(b=>b.classList.add('hidden'));document.querySelectorAll('.shact .dl').forEach(b=>b.classList.remove('hidden'));
+  $('#wsTip').textContent='받은 파일을 열고 인쇄하기를 누르면 A4로 나와요. 학습지 바로 다음 쪽이 정답지예요. 전체 받기는 학습지 다섯 장과 정답지를 한 파일에 담아요.'}).catch(()=>{})}catch(e){}
+
 /* =========================================================
    11. 시작과 반복 루프
    ========================================================= */
@@ -1112,7 +1364,7 @@ $('#go').addEventListener('click',()=>{ac();SFX.good();started=true;$('#start').
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render(now/1000,dt);if(!$('#praise').classList.contains('hidden'))fwStep(dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.PIXLIB={BOOK_BANK,Q,cmp,S,P,open:openMission};
+window.PIXLIB={BOOK_BANK,Q,cmp,S,P,open:openMission,WS,WD};
 }
 </script>
 </body>
